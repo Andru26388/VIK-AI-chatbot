@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIK AI | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+    <div class="background-animation"></div>
+    
+    <nav class="sidebar glass-card">
+        <div class="logo-container sidebar-logo">
+            <div class="logo-icon small"></div>
+            <h2>VIK AI</h2>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#">Dashboard</a></li>
+            <li><a href="#">AI Models</a></li>
+            <li><a href="#">Analytics</a></li>
+            <li><a href="#">Settings</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="secondary-btn">Sign Out</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-content">
+        <header class="glass-card topbar">
+            <h1>Overview</h1>
+            <div class="user-profile">
+                <div class="avatar"></div>
+                <span>Welcome, User</span>
+            </div>
+        </header>
+
+        <div class="metrics-grid">
+            <div class="metric-card glass-card">
+                <h3>Total Queries</h3>
+                <p class="metric-value">12,450</p>
+                <span class="trend positive">+15% this week</span>
+            </div>
+            <div class="metric-card glass-card">
+                <h3>Active Models</h3>
+                <p class="metric-value">4</p>
+                <span class="trend neutral">Stable</span>
+            </div>
+            <div class="metric-card glass-card">
+                <h3>Avg. Response Time</h3>
+                <p class="metric-value">120ms</p>
+                <span class="trend positive">-5ms improvement</span>
+            </div>
+        </div>
+
+        <div class="chart-container glass-card">
+            <h2>Activity Overview</h2>
+            <div class="mock-chart">
+                <div class="bar" style="height: 40%"></div>
+                <div class="bar" style="height: 70%"></div>
+                <div class="bar" style="height: 50%"></div>
+                <div class="bar" style="height: 90%"></div>
+                <div class="bar" style="height: 60%"></div>
+                <div class="bar" style="height: 80%"></div>
+                <div class="bar" style="height: 100%"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Recruiter links -->
+    <a href="https://github.com/yourusername/vik-ai" target="_blank" class="recruiter-badge">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        View Source Code
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

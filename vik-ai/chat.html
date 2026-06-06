@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VIK AI — Intelligent Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="chat.css"/>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="brand">
+    <div class="brand-orb">🧠</div>
+    <div>
+      <div class="brand-name">VIK<span>AI</span></div>
+      <div class="brand-sub">Intelligent Assistant</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="web-badge">🔍 Simulated Search Active</div>
+    <div class="status-pill"><div class="pulse"></div>RL Live</div>
+    <div class="hdr-badge">Reward: <span id="hdrR">0.0</span></div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-title">Quick Search</div>
+    <button class="quick-btn" onclick="fire('Best restaurants near me right now')"><span class="qi">🍜</span>Find Restaurants</button>
+    <button class="quick-btn" onclick="fire('Top rated cafes and coffee shops nearby')"><span class="qi">☕</span>Cafes & Coffee</button>
+    <button class="quick-btn" onclick="fire('What are the latest AI news today?')"><span class="qi">🤖</span>AI News Today</button>
+    <button class="quick-btn" onclick="fire('What is trending on the internet today?')"><span class="qi">📈</span>Trending Now</button>
+    <button class="quick-btn" onclick="fire('Help me write a Python web scraper')"><span class="qi">💻</span>Code Help</button>
+    <button class="quick-btn" onclick="fire('Explain quantum computing simply')"><span class="qi">⚛️</span>Explain AI/Science</button>
+
+    <div class="rl-widget">
+      <div class="rl-title">RL Brain Stats</div>
+      <div class="rl-row"><span class="rl-lbl">Accuracy</span><span class="rl-val" id="acc" style="color:var(--neon)">—</span></div>
+      <div class="rl-bar"><div class="rl-fill" id="accBar" style="width:0%"></div></div>
+      <div class="rl-row"><span class="rl-lbl">Interactions</span><span class="rl-val" id="iCnt" style="color:var(--neon4)">0</span></div>
+      <div class="rl-row"><span class="rl-lbl">Simulated Searches</span><span class="rl-val" id="wsCnt" style="color:var(--g-blue)">0</span></div>
+      <div class="rl-row"><span class="rl-lbl">Epsilon ε</span><span class="rl-val" id="eps" style="color:var(--neon2)">0.200</span></div>
+      <div class="rl-row"><span class="rl-lbl">Memory</span><span class="rl-val" id="pmem" style="color:var(--txt2)">0</span></div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-main">
+    <div class="chat-scroll" id="cs">
+      <div class="welcome" id="ws">
+        <div class="welcome-orb">🧠</div>
+        <div class="welcome-h">I'm <em>VIK</em> — your intelligent AI</div>
+        <div class="welcome-p">I can simulate web searches and respond like your smartest friend — rich results, genuine conversation, and voice input capability.</div>
+        <div class="web-info">🔍 Simulated web search · Reinforcement Learning active · 🎙️ Voice enabled</div>
+        <div class="chips">
+          <div class="chip" onclick="fire(this.textContent)">Best pizza near me 🍕</div>
+          <div class="chip" onclick="fire(this.textContent)">Latest AI news today</div>
+          <div class="chip" onclick="fire(this.textContent)">I'm feeling stressed 💙</div>
+          <div class="chip" onclick="fire(this.textContent)">Trending on internet now</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-zone">
+      <div class="input-box">
+        <textarea class="input-ta" id="inp" placeholder="Ask VIK anything, or click the mic to speak..." rows="1"
+          onkeydown="handleKey(event)" oninput="autoH(this);toggleSend()"></textarea>
+        
+        <button class="mic-btn" id="micBtn" onclick="toggleVoice()" title="Voice Input">
+          <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+        </button>
+
+        <button class="send-btn" id="sb" disabled onclick="sendMsg()">
+          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+      <div class="bottom-row">
+        <div class="hints">
+          <button class="hint" onclick="ins('Best restaurants near ')">🍽️ Restaurants</button>
+          <button class="hint" onclick="ins('Latest news about ')">📰 News</button>
+          <button class="hint" onclick="ins('Explain ')">💡 Explain</button>
+          <button class="hint" onclick="ins('Write code for ')">💻 Code</button>
+        </div>
+        <div class="search-mode">🔍 Web Search ON (Simulated)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Recruiter links -->
+<a href="https://github.com/yourusername/vik-ai" target="_blank" class="recruiter-badge">
+    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+    View Source Code
+</a>
+
+<script src="chat.js"></script>
+</body>
+</html>
